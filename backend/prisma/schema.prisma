@@ -1,0 +1,27 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Region {
+  id                     Int      @id @default(autoincrement())
+  kode_pro               Int
+  kode_kab               Int
+  nama_wilayah           String
+  tingkat_label          String
+  jml_rev_paud           Int
+  jml_rev_sd             Int
+  jml_rev_smp            Int
+  jml_rev_sma            Int
+  total_jml_rev_sekolah  Int
+  anggaran_rev_paud      String
+  anggaran_rev_sd        String
+  anggaran_rev_smp       String
+  anggaran_rev_sma       String
+  total_anggaran_rev     String
+  createdAt              DateTime @default(now())
+}
